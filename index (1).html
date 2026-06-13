@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suman Sunnamuddi | Tech Enthusiast & CS Student</title>
+<meta name="description" content="Portfolio of Suman Sunnamuddi — Computer Science student and tech enthusiast building clean, functional web applications.">
+<meta name="author" content="Suman Sunnamuddi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d1117;
+    --bg-elevated: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #3fb950;
+    --accent-3: #f78166;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --radius: 6px;
+  }
+  [data-theme="light"]{
+    --bg: #f6f8fa;
+    --bg-elevated: #ffffff;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --accent: #0969da;
+    --accent-2: #1a7f37;
+    --accent-3: #cf222e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    transition:background .3s ease, color .3s ease;
+  }
+  ::selection{background:var(--accent);color:var(--bg);}
+
+  /* Top bar */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--bg-elevated);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(8px);
+  }
+  .topbar-inner{
+    max-width:1000px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:52px;font-family:var(--mono);font-size:13px;
+  }
+  .topbar-left{display:flex;align-items:center;gap:10px;color:var(--text-muted);}
+  .dots{display:flex;gap:6px;}
+  .dots span{width:11px;height:11px;border-radius:50%;display:block;}
+  .dots span:nth-child(1){background:#ff5f56;}
+  .dots span:nth-child(2){background:#ffbd2e;}
+  .dots span:nth-child(3){background:#27c93f;}
+  .topbar nav{display:flex;gap:20px;}
+  .topbar nav a{color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .15s;}
+  .topbar nav a:hover{color:var(--accent);}
+  .theme-toggle{
+    font-family:var(--mono);font-size:12px;
+    background:none;border:1px solid var(--border);
+    color:var(--text-muted);border-radius:4px;
+    padding:5px 10px;cursor:pointer;transition:all .15s;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+
+  main{max-width:1000px;margin:0 auto;padding:0 24px;}
+
+  /* Hero */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:80px;
+  }
+  .prompt-line{
+    font-family:var(--mono);color:var(--text-muted);
+    font-size:14px;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .prompt-line .sym{color:var(--accent-2);}
+  .hero h1{
+    font-family:var(--mono);font-weight:800;
+    font-size:clamp(2.4rem,7vw,4.5rem);
+    line-height:1.1;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero .role{
+    font-family:var(--mono);font-size:clamp(1rem,2.5vw,1.3rem);
+    color:var(--accent-2);margin-bottom:22px;
+  }
+  .cursor{display:inline-block;width:.55em;height:1em;background:var(--accent-2);
+    vertical-align:text-bottom;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.lead{
+    max-width:560px;color:var(--text-muted);font-size:1.05rem;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    padding:11px 22px;border-radius:var(--radius);text-decoration:none;
+    border:1px solid var(--border);transition:all .15s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+  .btn-primary:hover{opacity:.88;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  .scroll-hint{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    animation:float 2s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,6px);}}
+
+  /* Section shared */
+  section{padding:90px 0;border-top:1px solid var(--border);}
+  .section-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:40px;
+    font-family:var(--mono);
+  }
+  .section-head .tag{
+    color:var(--text-muted);font-size:13px;
+  }
+  .section-head h2{font-size:1.7rem;font-weight:700;}
+  .section-head .rule{flex:1;height:1px;background:var(--border);}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;}
+  .about-grid p{color:var(--text-muted);margin-bottom:16px;}
+  .about-grid p strong{color:var(--text);font-weight:600;}
+  .info-card{
+    background:var(--bg-elevated);border:1px solid var(--border);
+    border-radius:var(--radius);padding:20px;font-family:var(--mono);font-size:13px;
+  }
+  .info-card .line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);}
+  .info-card .line:last-child{border-bottom:none;}
+  .info-card .k{color:var(--text-muted);}
+  .info-card .v{color:var(--accent);}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .project-card{
+    background:var(--bg-elevated);border:1px solid var(--border);
+    border-radius:var(--radius);padding:24px;transition:transform .2s,border-color .2s;
+  }
+  .project-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+  .project-card .file-row{
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    display:flex;justify-content:space-between;margin-bottom:14px;
+  }
+  .project-card h3{font-size:1.1rem;margin-bottom:8px;}
+  .project-card p{color:var(--text-muted);font-size:.92rem;margin-bottom:16px;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .tag-row span{
+    font-family:var(--mono);font-size:11px;color:var(--accent-2);
+    border:1px solid var(--border);border-radius:4px;padding:3px 8px;
+  }
+  .project-card a{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  }
+  .project-card a:hover{text-decoration:underline;}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+  .skill-group{
+    background:var(--bg-elevated);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;
+  }
+  .skill-group .group-title{
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;
+  }
+  .skill-bar-row{margin-bottom:12px;}
+  .skill-bar-row:last-child{margin-bottom:0;}
+  .skill-bar-row .name{
+    display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;
+  }
+  .skill-bar-row .name .pct{font-family:var(--mono);color:var(--text-muted);font-size:12px;}
+  .bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--accent);border-radius:3px;}
+
+  /* Contact */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .contact-wrap .blurb p{color:var(--text-muted);margin-bottom:20px;}
+  .social-links{display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:14px;}
+  .social-links a{color:var(--text);text-decoration:none;}
+  .social-links a:hover{color:var(--accent);}
+  .social-links .k{color:var(--accent-2);}
+
+  form{display:flex;flex-direction:column;gap:14px;}
+  label{font-family:var(--mono);font-size:12px;color:var(--text-muted);}
+  input,textarea{
+    font-family:var(--sans);font-size:14px;
+    background:var(--bg-elevated);border:1px solid var(--border);
+    border-radius:var(--radius);padding:11px 14px;color:var(--text);
+    outline:none;transition:border-color .15s;
+  }
+  input:focus,textarea:focus{border-color:var(--accent);}
+  textarea{resize:vertical;min-height:110px;font-family:var(--sans);}
+  .submit-btn{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    background:var(--accent);color:var(--bg);border:none;
+    border-radius:var(--radius);padding:12px;cursor:pointer;transition:opacity .15s;
+  }
+  .submit-btn:hover{opacity:.88;}
+
+  footer{
+    border-top:1px solid var(--border);padding:28px 0;
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    text-align:center;
+  }
+
+  @media(max-width:760px){
+    .about-grid,.contact-wrap{grid-template-columns:1fr;}
+    .topbar nav{display:none;}
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .cursor,.scroll-hint{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <span>~/portfolio</span>
+    </div>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">theme --light</button>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero" id="top" style="position:relative;border-top:none;">
+    <div class="prompt-line"><span class="sym">$</span> whoami</div>
+    <h1>SUMAN SUNNAMUDDI<br><span class="accent">Tech Enthusiast</span></h1>
+    <div class="role">building things for the web<span class="cursor"></span></div>
+    <p class="lead">
+      I'm a Computer Science student and tech enthusiast who loves building clean,
+      functional web applications. Passionate about solving frontend challenges,
+      managing backend databases, and turning ideas into structured, efficient code.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+    <div class="scroll-hint">scroll ↓</div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <span class="tag">01</span>
+      <h2>1. ABOUT ME</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm a <strong>Computer Science student and tech enthusiast</strong> who
+          loves building clean, functional web applications. I enjoy taking ideas
+          from a rough concept all the way to structured, working code.
+        </p>
+        <p>
+          I'm especially drawn to <strong>solving frontend challenges</strong> —
+          getting layouts, interactions, and details just right — while also being
+          comfortable <strong>managing backend databases</strong> and the logic that
+          connects everything together.
+        </p>
+        <p>
+          I'm always learning, experimenting with new tools, and looking for
+          opportunities to turn what I learn into real, usable projects.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="line"><span class="k">location</span><span class="v">India</span></div>
+        <div class="line"><span class="k">role</span><span class="v">CS Student</span></div>
+        <div class="line"><span class="k">focus</span><span class="v">Web Dev · DBs</span></div>
+        <div class="line"><span class="k">status</span><span class="v">learning &amp; building</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="tag">02</span>
+      <h2>2. MY PROJECTS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="file-row"><span>taskflow.app</span><span>2024</span></div>
+        <h3>Taskflow</h3>
+        <p>A collaborative task manager with real-time sync, used by small teams to plan sprints and track work.</p>
+        <div class="tag-row"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>WebSockets</span></div>
+        <a href="#">View project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="file-row"><span>devmetrics-cli</span><span>2023</span></div>
+        <h3>DevMetrics CLI</h3>
+        <p>An open-source command-line tool that analyzes git history to surface team velocity and code health metrics.</p>
+        <div class="tag-row"><span>Go</span><span>CLI</span><span>Open Source</span></div>
+        <a href="#">View project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="file-row"><span>shoplite</span><span>2023</span></div>
+        <h3>Shoplite</h3>
+        <p>A lightweight e-commerce starter kit with cart, checkout, and inventory management built for small businesses.</p>
+        <div class="tag-row"><span>Next.js</span><span>Stripe</span><span>Prisma</span></div>
+        <a href="#">View project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="file-row"><span>pixel-notes</span><span>2022</span></div>
+        <h3>Pixel Notes</h3>
+        <p>A minimalist note-taking app with offline-first sync and end-to-end encryption for personal journaling.</p>
+        <div class="tag-row"><span>React Native</span><span>SQLite</span><span>E2E Encryption</span></div>
+        <a href="#">View project →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="tag">03</span>
+      <h2>3. SKILLS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="group-title">Frontend</div>
+        <div class="skill-bar-row">
+          <div class="name"><span>React / Next.js</span><span class="pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>TypeScript</span><span class="pct">88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>CSS / Tailwind</span><span class="pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="group-title">Backend</div>
+        <div class="skill-bar-row">
+          <div class="name"><span>Node.js</span><span class="pct">92%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>PostgreSQL</span><span class="pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>Go</span><span class="pct">65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="group-title">Tools & Practices</div>
+        <div class="skill-bar-row">
+          <div class="name"><span>Docker</span><span class="pct">82%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>CI/CD</span><span class="pct">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="name"><span>Testing</span><span class="pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="tag">04</span>
+      <h2>4. CONTACT</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-wrap">
+      <div class="blurb">
+        <p>
+          Have a project in mind, or just want to talk shop? My inbox is open —
+          I usually reply within a day or two.
+        </p>
+        <div class="social-links">
+          <div><span class="k">email</span> &nbsp;<a href="mailto:sumansunnamuddi@gmail.com">sumansunnamuddi@gmail.com</a></div>
+          <div><span class="k">github</span> &nbsp;<a href="https://github.com/Suman0100" target="_blank" rel="noopener">github.com/Suman0100</a></div>
+          <div><span class="k">linkedin</span> &nbsp;<a href="https://www.linkedin.com/in/suman-sunnamuddi-82108a350/" target="_blank" rel="noopener">linkedin.com/in/suman-sunnamuddi</a></div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Message sent (demo only).');">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 SUMAN SUNNAMUDDI — built with HTML, CSS &amp; a lot of coffee
+</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const body = document.body;
+  toggle.addEventListener('click', () => {
+    const isDark = body.getAttribute('data-theme') === 'dark';
+    body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.textContent = isDark ? 'theme --dark' : 'theme --light';
+  });
+</script>
+
+</body>
+</html>
